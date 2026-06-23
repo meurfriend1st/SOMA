@@ -67,6 +67,13 @@ document.addEventListener('DOMContentLoaded', () => {
         reservationForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const submitBtn = reservationForm.querySelector('button[type="submit"]');
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            
             submitBtn.textContent = 'Processing...';
             submitBtn.disabled = true;
 
@@ -75,6 +82,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
                     formSuccess.classList.remove('hidden');
                     formSuccess.style.opacity = '1';
+                    
+                    const message = `Hello SÖMA! I would like to reserve a table.\n\nName: ${name}\nPhone: ${phone}\nDate: ${date}\nTime: ${time}\nGuests: ${guests}\n\nPlease confirm my reservation.`;
+                    const waLink = `https://wa.me/917854887793?text=${encodeURIComponent(message)}`;
+                    window.open(waLink, '_blank');
                 }, 300);
             }, 1000);
         });
