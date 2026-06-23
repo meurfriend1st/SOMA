@@ -822,6 +822,42 @@ img {
     box-shadow: none;
 }
 
+/* Dietary Marks */
+.veg-mark, .nonveg-mark {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid;
+    border-radius: 2px;
+    position: relative;
+    vertical-align: middle;
+    margin-right: 6px;
+    margin-bottom: 2px;
+}
+.veg-mark { border-color: #2e7d32; }
+.nonveg-mark { border-color: #c62828; }
+
+.veg-mark::after, .nonveg-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+}
+.veg-mark::after {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background-color: #2e7d32;
+}
+.nonveg-mark::after {
+    /* In India, non-veg is often a brown/red triangle, but a red dot is also widely used */
+    width: 0; 
+    height: 0; 
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-bottom: 5px solid #c62828;
+    /* Optional: use a dot instead by setting border-radius: 50% and width/height to 6px */
+}
+
 /* Footer */
 .footer {
     background-color: #03150d;
